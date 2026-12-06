@@ -12,7 +12,7 @@ options=('!debug')
 backup=('etc/pulso/guard.conf')
 install=pulso.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('1e1e5cf300e02ce6a5f3b05e516bd449ce20cd5ae05499b14655bd5244d10a35')
 
 build() {
   cd "$pkgname-$pkgver"
