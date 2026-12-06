@@ -1,0 +1,26 @@
+# Local build from this working tree: `bin/install`.
+# The AUR package (built from a release tarball) is in ../aur/PKGBUILD.
+pkgname=pulso
+pkgver=0.2.0
+pkgrel=1
+pkgdesc='Temperature, CPU, memory and network monitor for Omarchy, with a CPU temperature limit'
+arch=('x86_64' 'aarch64')
+url='https://github.com/danielcarli/pulso'
+license=('GPL-3.0-or-later')
+depends=('qt6-base' 'qt6-declarative' 'qt6-wayland' 'polkit' 'systemd')
+makedepends=('gcc' 'make')
+options=('!debug')
+backup=('etc/pulso/guard.conf')
+install=pulso.install
+source=()
+sha256sums=()
+
+build() {
+  cd "$startdir/.."
+  ./bin/build
+}
+
+package() {
+  cd "$startdir/.."
+  ./bin/package-files "$pkgdir"
+}

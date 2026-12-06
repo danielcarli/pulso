@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=pulso bar widget
+Comment=Puts the pulso widget in the Omarchy bar, and keeps it up to date
+Exec=pulso install-bar --wait
+NoDisplay=true
+Terminal=false
+X-GNOME-Autostart-Delay=3

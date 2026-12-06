@@ -1,0 +1,30 @@
+# Maintainer: Daniel Michelon De Carli
+pkgname=pulso
+pkgver=0.2.0
+pkgrel=1
+pkgdesc='Temperature, CPU, memory and network monitor for Omarchy, with a CPU temperature limit'
+arch=('x86_64' 'aarch64')
+url='https://github.com/danielcarli/pulso'
+license=('GPL-3.0-or-later')
+depends=('qt6-base' 'qt6-declarative' 'qt6-wayland' 'polkit' 'systemd')
+makedepends=('gcc' 'make')
+options=('!debug')
+backup=('etc/pulso/guard.conf')
+install=pulso.install
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+  cd "$pkgname-$pkgver"
+  ./bin/build
+}
+
+check() {
+  cd "$pkgname-$pkgver"
+  ./bin/test
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  ./bin/package-files "$pkgdir"
+}

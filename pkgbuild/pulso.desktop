@@ -1,0 +1,22 @@
+[Desktop Entry]
+Type=Application
+Name=Pulso
+Comment=Watch temperature, CPU, memory and network, and cap the CPU temperature
+Comment[pt_BR]=Acompanhe temperatura, CPU, memória e rede, e limite a temperatura da CPU
+Comment[es]=Vigila temperatura, CPU, memoria y red, y limita la temperatura de la CPU
+Comment[fr]=Surveillez température, processeur, mémoire et réseau, et limitez la température du processeur
+Comment[de]=Temperatur, CPU, Speicher und Netzwerk im Blick, mit Temperaturgrenze für die CPU
+Comment[it]=Tieni d'occhio temperatura, CPU, memoria e rete, e limita la temperatura della CPU
+Comment[ja]=温度・CPU・メモリー・ネットワークを監視し、CPU 温度に上限を設定
+Exec=pulso
+Icon=pulso
+Terminal=false
+Categories=System;Monitor;
+Keywords=temperature;cpu;memory;network;process;monitor;thermal;
+Keywords[pt_BR]=temperatura;cpu;memória;rede;processo;monitor;
+Keywords[es]=temperatura;cpu;memoria;red;proceso;monitor;
+Keywords[fr]=température;processeur;mémoire;réseau;processus;moniteur;
+Keywords[de]=Temperatur;CPU;Speicher;Netzwerk;Prozess;Monitor;
+Keywords[it]=temperatura;cpu;memoria;rete;processo;monitor;
+Keywords[ja]=温度;CPU;メモリー;ネットワーク;プロセス;モニター;
+StartupWMClass=pulso

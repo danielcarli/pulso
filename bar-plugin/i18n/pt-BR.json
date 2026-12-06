@@ -1,0 +1,6 @@
+{
+  "tooltip": "CPU %1 °C · %2% · RAM %3%",
+  "tooltip.guard": "Limite %1 °C",
+  "tooltip.throttling": "Limitando a %1% para ficar abaixo de %2 °C",
+  "tooltip.missing": "pulso não está instalado"
+}

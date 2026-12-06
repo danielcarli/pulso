@@ -1,0 +1,28 @@
+# Runs `pulso <command>` inside every logged-in user's session, so the bar
+# widget appears (or goes) right away instead of at the next login.
+_for_each_session() {
+  command -v loginctl >/dev/null || return 0
+  loginctl list-users --no-legend 2>/dev/null | while read -r _uid _user _rest; do
+    [ -n "$_user" ] && [ "$_uid" -ge 1000 ] 2>/dev/null || continue
+    systemd-run --user --machine="$_user@.host" --quiet --collect --no-block \
+      /usr/bin/pulso "$@" >/dev/null 2>&1 || true
+  done
+}
+
+post_install() {
+  _for_each_session install-bar --wait
+  echo "pulso: the widget is in the Omarchy bar, next to the battery."
+  echo "pulso: turn the temperature limit on from the pulso window (it starts pulso-guard for you)."
+}
+
+post_upgrade() {
+  systemctl daemon-reload
+  systemctl try-restart pulso-guard.service
+  _for_each_session install-bar
+}
+
+pre_remove() {
+  # Stopping the guard gives every core its usual speed back.
+  systemctl disable --now pulso-guard.service >/dev/null 2>&1 || true
+  _for_each_session uninstall-bar
+}

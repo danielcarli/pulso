@@ -1,0 +1,10 @@
+{
+  "%n cores": {
+    "one": "%n core",
+    "other": "%n cores"
+  },
+  "%n processes": {
+    "one": "%n process",
+    "other": "%n processes"
+  }
+}

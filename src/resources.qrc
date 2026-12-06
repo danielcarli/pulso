@@ -1,0 +1,25 @@
+<RCC>
+    <qresource prefix="/">
+        <file>qml/Main.qml</file>
+        <file>qml/Gauge.qml</file>
+        <file>qml/Logo.qml</file>
+        <file>qml/GuardCard.qml</file>
+        <file>qml/Pal.qml</file>
+        <file>qml/ProcessList.qml</file>
+        <file>qml/SectionLabel.qml</file>
+        <file>qml/Spark.qml</file>
+        <file>qml/Thermometer.qml</file>
+        <file>qml/qmldir</file>
+        <file>i18n/en.json</file>
+        <file>i18n/pt-BR.json</file>
+        <file>i18n/es.json</file>
+        <file>i18n/fr.json</file>
+        <file>i18n/de.json</file>
+        <file>i18n/it.json</file>
+        <file>i18n/ja.json</file>
+        <file>fonts/BarlowCondensed-Medium.ttf</file>
+        <file>fonts/BarlowCondensed-SemiBold.ttf</file>
+        <file>fonts/IBMPlexMono-Regular.ttf</file>
+        <file>fonts/SpaceGrotesk.ttf</file>
+    </qresource>
+</RCC>

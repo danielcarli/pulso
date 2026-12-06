@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>pulso</vendor>
+  <vendor_url>https://github.com/danielcarli/pulso</vendor_url>
+  <action id="org.omarchy.pulso.guard-set">
+    <description>Change the CPU temperature limit</description>
+    <description xml:lang="pt_BR">Mudar o limite de temperatura da CPU</description>
+    <description xml:lang="es">Cambiar el límite de temperatura de la CPU</description>
+    <description xml:lang="fr">Modifier la limite de température du processeur</description>
+    <description xml:lang="de">CPU-Temperaturgrenze ändern</description>
+    <description xml:lang="it">Cambiare il limite di temperatura della CPU</description>
+    <description xml:lang="ja">CPU 温度上限を変更</description>
+    <message>Authentication is required to change the CPU temperature limit</message>
+    <message xml:lang="pt_BR">É preciso autenticar para mudar o limite de temperatura da CPU</message>
+    <message xml:lang="es">Se necesita autenticación para cambiar el límite de temperatura de la CPU</message>
+    <message xml:lang="fr">Une authentification est nécessaire pour modifier la limite de température du processeur</message>
+    <message xml:lang="de">Zum Ändern der CPU-Temperaturgrenze ist eine Authentifizierung nötig</message>
+    <message xml:lang="it">È necessaria l'autenticazione per cambiare il limite di temperatura della CPU</message>
+    <message xml:lang="ja">CPU 温度上限を変更するには認証が必要です</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <!-- `pulso guard-set` only ever writes an on/off switch and a limit
+           clamped to 50–100 °C, and starts or stops pulso-guard. The person
+           sitting at the machine may do that without a password; remote and
+           inactive sessions still need an administrator. -->
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/pulso</annotate>
+  </action>
+</policyconfig>

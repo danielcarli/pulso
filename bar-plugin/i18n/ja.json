@@ -1,0 +1,6 @@
+{
+  "tooltip": "CPU %1 °C · %2% · RAM %3%",
+  "tooltip.guard": "上限 %1 °C",
+  "tooltip.throttling": "%2 °C 未満に保つため %1% に制限中",
+  "tooltip.missing": "pulso がインストールされていません"
+}

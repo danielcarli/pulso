@@ -1,0 +1,27 @@
+[Unit]
+Description=pulso temperature guard (keeps the CPU under a chosen temperature)
+Documentation=https://github.com/danielcarli/pulso
+# Machines without cpufreq (most virtual machines) have nothing to limit.
+ConditionPathExistsGlob=/sys/devices/system/cpu/cpu*/cpufreq/scaling_max_freq
+StartLimitIntervalSec=120
+StartLimitBurst=5
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/pulso guard
+# On stop the guard puts every core's ceiling back where it was.
+KillSignal=SIGTERM
+Restart=on-failure
+RestartSec=5
+RuntimeDirectory=pulso
+RuntimeDirectoryMode=0755
+StateDirectory=pulso
+ProtectHome=yes
+ProtectSystem=full
+ReadWritePaths=/sys/devices/system/cpu
+PrivateTmp=yes
+NoNewPrivileges=yes
+Nice=-5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,21 @@
+#!/bin/sh
+# Installs a built pulso into a package root ($1). Shared by both PKGBUILDs.
+set -eu
+ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+DEST="$1"
+cd "$ROOT"
+install -Dm755 build/pulso "$DEST/usr/bin/pulso"
+install -Dm644 LICENSE "$DEST/usr/share/licenses/pulso/LICENSE"
+install -Dm644 NOTICE.md "$DEST/usr/share/licenses/pulso/NOTICE.md"
+install -Dm644 src/fonts/OFL-SpaceGrotesk.txt "$DEST/usr/share/licenses/pulso/OFL-SpaceGrotesk.txt"
+install -Dm644 src/fonts/OFL-BarlowCondensed.txt "$DEST/usr/share/licenses/pulso/OFL-BarlowCondensed.txt"
+install -Dm644 src/fonts/OFL-IBMPlexMono.txt "$DEST/usr/share/licenses/pulso/OFL-IBMPlexMono.txt"
+install -Dm644 pkgbuild/pulso.svg "$DEST/usr/share/icons/hicolor/scalable/apps/pulso.svg"
+install -Dm644 pkgbuild/pulso.desktop "$DEST/usr/share/applications/pulso.desktop"
+install -Dm644 pkgbuild/pulso-bar.desktop "$DEST/etc/xdg/autostart/pulso-bar.desktop"
+install -Dm644 pkgbuild/pulso-guard.service "$DEST/usr/lib/systemd/system/pulso-guard.service"
+install -Dm644 pkgbuild/org.omarchy.pulso.policy "$DEST/usr/share/polkit-1/actions/org.omarchy.pulso.policy"
+install -Dm644 pkgbuild/guard.conf "$DEST/etc/pulso/guard.conf"
+install -d "$DEST/usr/share/pulso/bar-plugin/i18n"
+install -m644 bar-plugin/manifest.json bar-plugin/Panel.qml "$DEST/usr/share/pulso/bar-plugin/"
+install -m644 bar-plugin/i18n/*.json "$DEST/usr/share/pulso/bar-plugin/i18n/"

@@ -1,0 +1,16 @@
+#!/bin/sh
+# Builds and installs pulso from this working tree. The package puts the
+# widget in the bar for everyone logged in.
+set -eu
+
+ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+"$ROOT/bin/build"
+cd "$ROOT/pkgbuild"
+if [ -t 0 ]; then
+  makepkg -fsi "$@"
+else
+  # No terminal for sudo's password prompt: build, then install through the
+  # graphical polkit dialog.
+  makepkg -f "$@"
+  pkexec pacman -U --noconfirm "$PWD/$(ls -t pulso-[0-9]*.pkg.tar.zst | head -1)"
+fi

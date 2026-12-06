@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "pulso.bar",
+  "name": "Pulso",
+  "version": "0.2.0",
+  "author": "pulso",
+  "license": "GPL-3.0-or-later",
+  "description": "CPU temperature and load as a thermometer and a gauge; opens the pulso monitor.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "Panel.qml"
+  },
+  "barWidget": {
+    "displayName": "Pulso",
+    "description": "Thermometer and gauge for CPU temperature and load. Left click opens pulso, right click shows or hides the temperature.",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "showTemperature": true,
+      "interval": 2000
+    },
+    "schema": [
+      { "key": "showTemperature", "type": "boolean", "label": "Show temperature", "defaultValue": true },
+      { "key": "interval", "type": "integer", "label": "Update every (ms)", "min": 1000, "max": 10000, "step": 500, "defaultValue": 2000 }
+    ]
+  }
+}
