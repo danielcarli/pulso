@@ -1,0 +1,24 @@
+#!/bin/sh
+# Publishes aur/ (PKGBUILD, pulso.install, .SRCINFO) to the AUR.
+# Needs an AUR account with your SSH key: https://aur.archlinux.org/register
+set -eu
+
+ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+WORK="$(mktemp -d)"
+trap 'rm -rf "$WORK"' EXIT
+
+cd "$ROOT/aur"
+makepkg --printsrcinfo > .SRCINFO
+VERSION="$(sed -n 's/^\tpkgver = //p' .SRCINFO)-$(sed -n 's/^\tpkgrel = //p' .SRCINFO)"
+
+git -c init.defaultBranch=master clone -q ssh://aur@aur.archlinux.org/pulso.git "$WORK/pulso"
+cp PKGBUILD pulso.install .SRCINFO "$WORK/pulso/"
+cd "$WORK/pulso"
+git add PKGBUILD pulso.install .SRCINFO
+if git diff --cached --quiet; then
+  echo "The AUR already has pulso $VERSION."
+  exit 0
+fi
+git commit -q -m "pulso $VERSION"
+git push -q origin master
+echo "Published pulso $VERSION: https://aur.archlinux.org/packages/pulso"
